@@ -35,11 +35,11 @@ jobs:
         id: cmp
         env:
           UPSTREAM: talos-rpi5/u-boot
-          BASE: ${{ inputs.base || 'v2025.04-rpi5-3' }}
+          BASE: ${{ inputs.base || 'v2026.10-rpi5-1' }}
         run: |
           git remote add upstream "https://github.com/${UPSTREAM}.git"
           git fetch -q --tags upstream
-          UPSTREAM_HEAD_REF="$(git rev-parse --abbrev-ref upstream/HEAD 2>/dev/null || echo "upstream/main_v2025.04")"
+          UPSTREAM_HEAD_REF="$(git rev-parse --abbrev-ref upstream/HEAD 2>/dev/null || echo "upstream/main_v2026.10")"
           new_commits="$(git rev-list --count "${BASE}..${UPSTREAM_HEAD_REF}" 2>/dev/null || echo 0)"
           newest_tag="$(git tag --list --sort=-creatordate | head -1)"
           base_tag="${BASE}"

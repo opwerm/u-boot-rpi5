@@ -51,10 +51,12 @@ jobs:
               # Without this the build succeeds, the binary looks fine, and the
               # failure only reappears on the node -- after a flash, far from
               # its cause. EFI_RT_VOLATILE_STORE is the one Talos needs; the
-              # others are its dependencies and the devicetree path fix.
+              # others are its dependencies, the Pi 5 drivers and the SD/NVMe path.
               fail=0
               for o in CONFIG_FAT_WRITE CONFIG_EFI_VARIABLE_FILE_STORE \
-                       CONFIG_EFI_RT_VOLATILE_STORE CONFIG_OF_UPSTREAM; do
+                       CONFIG_EFI_RT_VOLATILE_STORE CONFIG_MFD_RP1 \
+                       CONFIG_PINCTRL_RP1 CONFIG_CLK_RP1 CONFIG_PCI_BRCMSTB \
+                       CONFIG_NVME_PCI CONFIG_MMC_SDHCI_BCMSTB; do
                 if grep -qx "${o}=y" .config; then
                   echo "ok   ${o}=y"
                 else
